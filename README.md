@@ -80,12 +80,12 @@
 
 HTML5, CSS3 (Flexbox, Grid, CSS 변수, 미디어 쿼리), JavaScript (ES6+, fetch, async/await, Intersection Observer)
 
-## 직접 채울 부분 (진행 상황)
+## 진행 상황
 
-- [ ] `index.html`의 `[이름]` 두 곳과 About 문단을 내 말로 고치기
-- [ ] `js/theme.js`: 다크 모드
-- [ ] `js/form.js`: 폼 검증
-- [ ] `js/projects.js`: GitHub API와 네 가지 상태
+- [x] `index.html`의 이름과 About 문단을 내 말로 고치기
+- [x] `js/theme.js`: 다크 모드 (저장된 값이 없으면 시스템 설정을 따름)
+- [x] `js/form.js`: 폼 검증 (제출 시 검사, 에러가 난 칸은 입력하는 동안 다시 검사)
+- [x] `js/projects.js`: GitHub API와 네 가지 상태 (403·404·오프라인 메시지 구분, 포크 저장소 제외)
 - [ ] GitHub Pages 배포 후 위에 URL 적기
 - [ ] 스크린샷 (데스크톱, 모바일, 다크 모드)을 `docs/screenshots/`에 넣고 아래에 연결
 
