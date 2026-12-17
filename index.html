@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="비 오는 날 자전거를 타는 사람을 위한 하천 자전거길 통행 예측 기획과 개인 포트폴리오">
+  <title>비 오는 날의 자전거 | 포트폴리오</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- 기능별로 파일을 나눴다. ui.js는 완성본, 나머지 셋은 직접 채우는 TODO 파일 -->
+  <script src="js/ui.js" defer></script>
+  <script src="js/theme.js" defer></script>
+  <script src="js/form.js" defer></script>
+  <script src="js/projects.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="주요 메뉴">
+      <a class="nav__logo" href="#hero">☔ RainRide</a>
+
+      <div class="nav__actions">
+        <button class="theme-toggle" type="button" aria-pressed="false" aria-label="다크 모드 전환">🌙</button>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="메뉴 열기">
+          <span class="nav__bar"></span>
+          <span class="nav__bar"></span>
+          <span class="nav__bar"></span>
+        </button>
+      </div>
+
+      <ul class="nav__menu" id="nav-menu">
+        <li><a class="nav__link" href="#about">About</a></li>
+        <li><a class="nav__link" href="#skills">Skills</a></li>
+        <li><a class="nav__link" href="#plan">기획안</a></li>
+        <li><a class="nav__link" href="#projects">Projects</a></li>
+        <li><a class="nav__link" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="hero">
+      <div class="container hero__inner">
+        <p class="hero__eyebrow">비 오는 날에도 페달을 밟는 사람</p>
+        <!-- TODO(직접): [이름]을 본인 이름으로 바꾸세요 -->
+        <h1 class="hero__title">안녕하세요,<br>[이름]입니다.</h1>
+        <p class="hero__lead">
+          "지금 이 길, 지나갈 수 있을까?"<br>
+          하천 자전거길의 그날그날 상태를 미리 알려 주는 서비스를 기획하고 있습니다.
+        </p>
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="#plan">기획안 보기</a>
+          <a class="btn btn--ghost" href="#contact">연락하기</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section" id="about">
+      <div class="container about reveal">
+        <h2 class="section__title">About</h2>
+        <div class="about__body">
+          <img class="about__photo" src="images/profile.svg" alt="빗속에서 자전거를 타는 사람을 그린 프로필 일러스트" width="180" height="180">
+          <div class="about__text">
+            <!-- TODO(직접): 아래 문단을 본인 말로 고쳐 쓰세요 -->
+            <p>대전에서 하천 자전거길을 자주 달립니다. 비가 그친 다음 날 징검다리 앞에서 되돌아간 경험이 쌓이면서, 길의 '상태'를 알려 주는 지도가 있으면 좋겠다고 생각하게 됐습니다.</p>
+            <p>지금은 코디세이에서 웹의 기초부터 차근차근 익히고 있습니다. 이 사이트는 그 첫 결과물입니다.</p>
+            <ul class="about__facts">
+              <li><strong>관심사</strong> 자전거, 지도, 데이터로 하는 예측</li>
+              <li><strong>지금 배우는 것</strong> HTML · CSS · JavaScript</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section section--alt" id="skills">
+      <div class="container reveal">
+        <h2 class="section__title">Skills</h2>
+        <ul class="skills">
+          <li class="skill"><span class="skill__name">HTML</span><span class="skill__desc">시맨틱 마크업</span></li>
+          <li class="skill"><span class="skill__name">CSS</span><span class="skill__desc">Flexbox · Grid · 반응형</span></li>
+          <li class="skill"><span class="skill__name">JavaScript</span><span class="skill__desc">DOM · 이벤트 · fetch</span></li>
+          <li class="skill"><span class="skill__name">Python</span><span class="skill__desc">CLI 퀴즈 게임 제작</span></li>
+          <li class="skill"><span class="skill__name">Git</span><span class="skill__desc">브랜치 · 커밋 규칙</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 대표 프로젝트: 기획안 -->
+    <section class="section" id="plan">
+      <div class="container">
+        <header class="plan__head reveal">
+          <p class="section__label">대표 프로젝트 · 기획 중</p>
+          <h2 class="section__title">대전 하천 자전거 지도</h2>
+          <p class="plan__summary">
+            길을 <em>안내</em>하는 지도가 아니라, 길의 <em>상태</em>를 추정해 보여 주는 지도입니다.
+            AI가 맡는 일은 "지금 이 구간을 지나갈 수 있는가"를 예측하는 것입니다.
+          </p>
+        </header>
+
+        <article class="plan__block reveal">
+          <h3>왜 필요한가</h3>
+          <p>자동차 도로 정보는 실시간 정체까지 촘촘한데, 자전거길에는 "오늘 탈 만한가"를 알려 주는 정보가 거의 없습니다. 하천변은 날씨에 따라 같은 길도 상태가 달라집니다.</p>
+          <ul class="plan__list">
+            <li>비가 오면 보행교와 징검다리가 물에 잠깁니다.</li>
+            <li>겨울에는 햇빛이 안 드는 구간만 따로 얼어붙습니다.</li>
+            <li>비가 그친 뒤에도 깊은 웅덩이가 남는 지점이 있습니다.</li>
+          </ul>
+          <p>지금은 직접 가 봐야만 압니다. 찾아보면 나오는 정보가 아니라 상황마다 바뀌는 값이기 때문에, 이건 <strong>예측</strong>으로 풀어야 하는 문제입니다.</p>
+        </article>
+
+        <div class="plan__cards">
+          <article class="plan-card reveal">
+            <span class="plan-card__icon" aria-hidden="true">🌊</span>
+            <h3 class="plan-card__title">잠기는가?</h3>
+            <p class="plan-card__desc">보행교·징검다리의 시간대별 통행 가능 여부</p>
+            <p class="plan-card__how"><strong>방법</strong> 수위를 예측한 뒤 지점별 기준 높이와 비교합니다. 상류에 비가 오고 수위가 오르기까지 시간차가 있어서, 강우량 하나로 정하는 규칙은 잘 맞지 않습니다.</p>
+          </article>
+          <article class="plan-card reveal">
+            <span class="plan-card__icon" aria-hidden="true">🧊</span>
+            <h3 class="plan-card__title">미끄러운가?</h3>
+            <p class="plan-card__desc">구간별 노면 위험 확률</p>
+            <p class="plan-card__how"><strong>방법</strong> 영하의 기온, 전날 내린 비, 그늘 같은 조건이 겹칠 때 위험해집니다. 이런 조합을 사람이 규칙으로 다 쓰는 대신 트리 기반 분류 모델이 찾게 합니다.</p>
+          </article>
+          <article class="plan-card reveal">
+            <span class="plan-card__icon" aria-hidden="true">🏪</span>
+            <h3 class="plan-card__title">오늘 여는가?</h3>
+            <p class="plan-card__desc">길가 가게의 영업 상태 자동 갱신</p>
+            <p class="plan-card__how"><strong>방법</strong> 예측이 아니라 추출 문제입니다. 가게가 올린 공지글에서 휴무 여부와 기간을 뽑아 정리합니다.</p>
+          </article>
+        </div>
+
+        <article class="plan__block reveal">
+          <h3>안전 안내는 '평균'이 아니라 '나쁜 쪽'을 기준으로</h3>
+          <p>예측이 틀렸을 때 치르는 대가가 방향에 따라 크게 다릅니다.</p>
+          <div class="table-wrap">
+            <table class="risk-table">
+              <caption class="visually-hidden">예측이 틀리는 방향별 결과</caption>
+              <thead>
+                <tr><th scope="col">틀리는 방향</th><th scope="col">결과</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>잠겼는데 "지나갈 수 있음"이라고 함</td><td class="risk-table__bad">사람이 위험해진다</td></tr>
+                <tr><td>멀쩡한데 "지나갈 수 없음"이라고 함</td><td>조금 돌아간다</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>그래서 수위를 숫자 하나가 아니라 <strong>예상 범위</strong>로 내고, 그 범위의 <strong>위쪽 끝</strong>을 기준 높이와 비교해 통행 여부를 정합니다.</p>
+        </article>
+
+        <article class="plan__block plan__demo reveal">
+          <h3>화면은 이렇게 보일 예정입니다</h3>
+          <p class="demo__notice">⚠️ 아래는 이해를 돕기 위한 <strong>가상 예시</strong>입니다. 실제 하천 상태가 아닙니다.</p>
+          <ul class="demo">
+            <li class="demo__item"><span class="demo__place">A 징검다리</span><span class="badge badge--danger">통행 불가 · 18시까지</span></li>
+            <li class="demo__item"><span class="demo__place">B 보행교</span><span class="badge badge--warn">주의 · 수위 상승 중</span></li>
+            <li class="demo__item"><span class="demo__place">C 둔치 구간</span><span class="badge badge--ok">통행 가능</span></li>
+          </ul>
+        </article>
+
+        <article class="plan__block reveal">
+          <h3>아직 정하지 못한 것</h3>
+          <ul class="checklist">
+            <li>알림을 보낼 통행 불가 확률 기준 (몇 %부터?)</li>
+            <li>처음 다룰 시범 구간</li>
+            <li>팀원별 역할 분담</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Projects (GitHub API) -->
+    <section class="section section--alt" id="projects">
+      <div class="container">
+        <h2 class="section__title reveal">Projects</h2>
+        <p class="section__sub reveal">GitHub 저장소 목록을 불러와 보여 줍니다.</p>
+        <!-- js/projects.js가 이 영역의 내용을 상태(로딩/성공/에러/빈)에 따라 바꾼다 -->
+        <div class="projects" id="project-list" aria-live="polite">
+          <p class="status">아직 GitHub와 연결하지 않았어요. <code>js/projects.js</code>의 TODO를 채워 보세요.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact">
+      <div class="container contact reveal">
+        <h2 class="section__title">Contact</h2>
+        <p class="section__sub">기획에 대한 의견이나 함께 달리고 싶은 구간이 있다면 남겨 주세요.</p>
+
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="field">
+            <label class="field__label" for="name">이름</label>
+            <input class="field__input" id="name" name="name" type="text" autocomplete="name" aria-describedby="name-error">
+            <p class="field__error" id="name-error"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="email">이메일</label>
+            <input class="field__input" id="email" name="email" type="email" autocomplete="email" aria-describedby="email-error">
+            <p class="field__error" id="email-error"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="message">메시지</label>
+            <textarea class="field__input" id="message" name="message" rows="5" aria-describedby="message-error"></textarea>
+            <p class="field__error" id="message-error"></p>
+          </div>
+          <button class="btn btn--primary" type="submit">보내기</button>
+          <p class="form__result" id="form-result" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <!-- TODO(직접): [이름]을 본인 이름으로 바꾸세요 -->
+      <p>&copy; <span id="year">2026</span> [이름]</p>
+      <ul class="footer__links">
+        <li><a href="https://github.com/sidebi752" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <button class="scroll-top" type="button" aria-label="맨 위로 이동">↑</button>
+</body>
+</html>
