@@ -1,6 +1,8 @@
 // projects.js — GitHub 저장소 목록
+// 사용하는 상태: state.projects (state.js)
 //
-// 흐름:  API 요청 → 상태(loading / success / empty / error) 변경 → Projects 영역 다시 그리기
+// 흐름:  API 요청 → state.projects.status 변경 → renderProjects() → Projects 영역 다시 그리기
+//        status:  'loading' → 'success' | 'empty' | 'error'
 // 주의: 로그인 없이 부르면 시간당 60회 제한이 있다. 넘으면 403이 오고, 에러 상태로 보여 준다.
 
 const GITHUB_USER = 'sidebi752';
@@ -17,32 +19,6 @@ const escapeHTML = (text) =>
     .replaceAll('"', '&quot;')
     .replaceAll("'", '&#39;');
 
-// ---------- 상태별 화면 ----------
-const renderLoading = () => {
-  listEl.setAttribute('aria-busy', 'true');
-  listEl.innerHTML = `
-    <div class="status">
-      <div class="spinner" aria-hidden="true"></div>
-      프로젝트를 불러오는 중...
-    </div>`;
-};
-
-const renderError = (message) => {
-  listEl.setAttribute('aria-busy', 'false');
-  listEl.innerHTML = `
-    <div class="status status--error">
-      프로젝트를 불러올 수 없습니다.<br>${escapeHTML(message)}
-      <br><button class="btn btn--primary retry" type="button">다시 시도</button>
-    </div>`;
-  // 버튼은 innerHTML로 새로 만들어졌으므로 그릴 때마다 이벤트를 다시 연결한다
-  listEl.querySelector('.retry').addEventListener('click', loadProjects);
-};
-
-const renderEmpty = () => {
-  listEl.setAttribute('aria-busy', 'false');
-  listEl.innerHTML = '<div class="status">표시할 프로젝트가 없습니다.</div>';
-};
-
 // 저장소 하나 → 카드 HTML
 const createCard = ({ name, html_url, description, stargazers_count, language }) => `
   <article class="project-card">
@@ -56,10 +32,41 @@ const createCard = ({ name, html_url, description, stargazers_count, language })
     </p>
   </article>`;
 
-const renderProjects = (repos) => {
-  listEl.setAttribute('aria-busy', 'false');
-  listEl.innerHTML = repos.map(createCard).join('');
+// 상태별로 그릴 HTML (status → HTML 문자열)
+const VIEWS = {
+  idle: () => '',
+  loading: () => `
+    <div class="status">
+      <div class="spinner" aria-hidden="true"></div>
+      프로젝트를 불러오는 중...
+    </div>`,
+  success: ({ items }) => items.map(createCard).join(''),
+  empty: () => '<div class="status">표시할 프로젝트가 없습니다.</div>',
+  error: ({ errorMessage }) => `
+    <div class="status status--error">
+      프로젝트를 불러올 수 없습니다.<br>${escapeHTML(errorMessage)}
+      <br><button class="btn btn--primary retry" type="button">다시 시도</button>
+    </div>`,
 };
+
+// render: state.projects → Projects 영역
+const renderProjects = () => {
+  const { status } = state.projects;
+  listEl.innerHTML = VIEWS[status](state.projects);
+  listEl.setAttribute('aria-busy', String(status === 'loading'));
+};
+
+// 상태를 바꾸고 바로 다시 그린다
+const setProjectsState = (nextProjects) => {
+  state.projects = { ...state.projects, ...nextProjects };
+  renderProjects();
+};
+
+// 다시 시도 버튼은 innerHTML로 계속 새로 만들어지므로,
+// 매번 붙이는 대신 바깥 목록(listEl)에 한 번만 붙여서 받는다 (이벤트 위임)
+listEl.addEventListener('click', ({ target }) => {
+  if (target.closest('.retry')) loadProjects();
+});
 
 // 응답 코드에 따라 사용자에게 보여 줄 이유
 const describeError = (status) => {
@@ -70,7 +77,7 @@ const describeError = (status) => {
 
 // ---------- 데이터 가져오기 ----------
 async function loadProjects() {
-  renderLoading();
+  setProjectsState({ status: 'loading', errorMessage: '' });
 
   try {
     const response = await fetch(API_URL);
@@ -81,15 +88,14 @@ async function loadProjects() {
     const repos = await response.json();
     const ownRepos = repos.filter((repo) => !repo.fork); // 포크한 저장소는 뺀다
 
-    if (ownRepos.length === 0) {
-      renderEmpty();
-    } else {
-      renderProjects(ownRepos);
-    }
+    setProjectsState({
+      status: ownRepos.length === 0 ? 'empty' : 'success',
+      items: ownRepos,
+    });
   } catch (error) {
     // fetch 자체가 실패하면(오프라인 등) TypeError가 온다
-    const message = error instanceof TypeError ? '네트워크 연결을 확인해 주세요.' : error.message;
-    renderError(message);
+    const errorMessage = error instanceof TypeError ? '네트워크 연결을 확인해 주세요.' : error.message;
+    setProjectsState({ status: 'error', items: [], errorMessage });
   }
 }
 

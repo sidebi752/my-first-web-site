@@ -1,7 +1,8 @@
 // theme.js — 날씨 테마 (맑은 날 = 라이트, 흐린 날 = 다크)
+// 사용하는 상태: state.theme (state.js)
 //
-// 흐름:  버튼 클릭 → 테마 상태 변경 → 화면(data-theme, 버튼, 날씨 문구) 갱신 → localStorage 저장
-//        새로고침 → localStorage에서 읽기 → 같은 테마로 시작
+// 흐름:  버튼 클릭 → state.theme 변경 → renderTheme() → localStorage 저장
+//        새로고침 → localStorage에서 읽기 → state.theme → renderTheme()
 // CSS는 <html data-theme="dark">일 때 [data-theme="dark"] 변수(흐린 날 색)와 빗줄기 효과를 적용한다.
 
 const THEME_KEY = 'theme'; // localStorage에 저장할 이름
@@ -22,15 +23,12 @@ const WEATHER = {
   },
 };
 
-// 상태: 지금 테마 ('light' | 'dark')
-let currentTheme = 'light';
-
-// 상태를 화면에 반영한다
-const applyTheme = (theme) => {
-  currentTheme = theme;
-  document.documentElement.dataset.theme = theme;
-
+// render: state.theme → data-theme, 버튼 글자, 날씨 문구
+const renderTheme = () => {
+  const { theme } = state;
   const { button, note, nextLabel } = WEATHER[theme];
+
+  document.documentElement.dataset.theme = theme;
   themeToggle.textContent = button;
   themeToggle.setAttribute('aria-label', nextLabel);
   themeToggle.setAttribute('aria-pressed', String(theme === 'dark'));
@@ -54,7 +52,7 @@ const saveTheme = (theme) => {
   }
 };
 
-// 시작 테마: 저장된 값 → 없으면 시스템 설정(보너스) → 그것도 아니면 맑은 날
+// 시작 테마 우선순위: ① 저장된 값 → ② 시스템 설정(보너스) → ③ 맑은 날
 const getInitialTheme = () => {
   const saved = loadSavedTheme();
   if (saved in WEATHER) return saved;
@@ -63,10 +61,11 @@ const getInitialTheme = () => {
   return prefersDark ? 'dark' : 'light';
 };
 
-applyTheme(getInitialTheme());
+state.theme = getInitialTheme();
+renderTheme();
 
 themeToggle.addEventListener('click', () => {
-  const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
-  applyTheme(nextTheme);
-  saveTheme(nextTheme);
+  state.theme = state.theme === 'dark' ? 'light' : 'dark'; // 1. 상태 변경
+  renderTheme(); // 2. 화면 갱신
+  saveTheme(state.theme); // 3. 다음 방문을 위해 저장
 });

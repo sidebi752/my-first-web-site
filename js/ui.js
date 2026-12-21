@@ -1,6 +1,5 @@
-// ui.js — 화면 동작 중 '패턴이 정해진' 것들 (완성본)
-// 햄버거 메뉴, 부드러운 스크롤 후 메뉴 닫기, 헤더 배경 변경, 맨 위로 버튼, 스크롤 애니메이션
-// 직접 짤 부분(다크 모드, 폼 검증, GitHub API)은 theme.js / form.js / projects.js에 있다.
+// ui.js — 햄버거 메뉴, 스크롤에 따른 헤더·맨 위로 버튼, 스크롤 애니메이션
+// 사용하는 상태: state.menuOpen, state.scroll (state.js)
 
 // JS가 켜졌다는 표시. CSS는 이 클래스가 있을 때만 .reveal 요소를 숨겼다가 보여 준다.
 document.documentElement.classList.add('js');
@@ -17,18 +16,21 @@ const navLinks = document.querySelectorAll('.nav__link');
 const scrollTopButton = document.querySelector('.scroll-top');
 
 // ---------- 햄버거 메뉴 ----------
-// 상태: 메뉴가 열려 있는가 → 클래스와 aria 속성으로 화면에 반영
-const setMenuOpen = (isOpen) => {
-  navMenu.classList.toggle('active', isOpen);
-  navToggle.classList.toggle('active', isOpen);
-  navToggle.setAttribute('aria-expanded', String(isOpen));
-  navToggle.setAttribute('aria-label', isOpen ? '메뉴 닫기' : '메뉴 열기');
+// render: state.menuOpen → 메뉴·버튼 클래스와 aria 속성
+const renderMenu = () => {
+  const { menuOpen } = state;
+  navMenu.classList.toggle('active', menuOpen);
+  navToggle.classList.toggle('active', menuOpen);
+  navToggle.setAttribute('aria-expanded', String(menuOpen));
+  navToggle.setAttribute('aria-label', menuOpen ? '메뉴 닫기' : '메뉴 열기');
 };
 
-navToggle.addEventListener('click', () => {
-  const isOpen = !navMenu.classList.contains('active');
-  setMenuOpen(isOpen);
-});
+const setMenuOpen = (isOpen) => {
+  state.menuOpen = isOpen; // 1. 상태 변경
+  renderMenu(); // 2. 화면 갱신
+};
+
+navToggle.addEventListener('click', () => setMenuOpen(!state.menuOpen));
 
 // 메뉴 링크를 누르면 해당 섹션으로 부드럽게 이동(CSS scroll-behavior)하고 모바일 메뉴는 닫는다.
 navLinks.forEach((link) => {
@@ -36,10 +38,20 @@ navLinks.forEach((link) => {
 });
 
 // ---------- 스크롤에 따라 바뀌는 것들 ----------
+// render: state.scroll → 헤더 배경, 맨 위로 버튼
+const renderScroll = () => {
+  const { headerSolid, showTopButton } = state.scroll;
+  header.classList.toggle('scrolled', headerSolid);
+  scrollTopButton.classList.toggle('show', showTopButton);
+};
+
 const handleScroll = () => {
   const { scrollY } = window;
-  header.classList.toggle('scrolled', scrollY > HEADER_SCROLL_Y);
-  scrollTopButton.classList.toggle('show', scrollY > SCROLL_TOP_Y);
+  state.scroll = {
+    headerSolid: scrollY > HEADER_SCROLL_Y,
+    showTopButton: scrollY > SCROLL_TOP_Y,
+  };
+  renderScroll();
 };
 
 window.addEventListener('scroll', handleScroll, { passive: true });
@@ -50,6 +62,7 @@ scrollTopButton.addEventListener('click', () => {
 });
 
 // ---------- 스크롤 애니메이션 (Intersection Observer) ----------
+// 한 번 나타나면 끝나는 장식 효과라 state에 두지 않고 클래스만 붙인다.
 const revealTargets = document.querySelectorAll('.reveal');
 
 const revealObserver = new IntersectionObserver((entries, observer) => {
