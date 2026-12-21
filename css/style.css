@@ -22,6 +22,13 @@
   --color-header: rgba(244, 247, 250, 0.85);
   --color-header-scrolled: rgba(255, 255, 255, 0.97);
 
+  /* 하늘 (Hero 배경). 맑은 날 = 라이트 */
+  --sky-top: #a9dbff;
+  --sky-bottom: #f4f7fa;
+  --cloud: rgba(255, 255, 255, 0.9);
+  --weather-chip-bg: #fff4cc;
+  --weather-chip-text: #7a5200;
+
   --font-base: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   --font-size-base: 1rem;
   --line-height: 1.7;
@@ -41,10 +48,17 @@
   --container: 1080px;
 }
 
+/* 흐린 날 = 다크. 완전한 검정 대신 비구름 같은 회청색 */
 [data-theme="dark"] {
-  --color-bg: #0f1720;
-  --color-surface: #17222e;
-  --color-surface-alt: #131d27;
+  --sky-top: #3a4654;
+  --sky-bottom: #161e27;
+  --cloud: rgba(120, 134, 150, 0.85);
+  --weather-chip-bg: #2a3a4c;
+  --weather-chip-text: #bcd8f0;
+
+  --color-bg: #161e27;
+  --color-surface: #1f2a36;
+  --color-surface-alt: #1a232e;
   --color-text: #e4ebf2;
   --color-muted: #9aabbb;
   --color-border: #2a3a4a;
@@ -235,6 +249,21 @@ code {
   transform: scale(1.08);
 }
 
+/* 날씨 토글은 아이콘 + 글자가 들어가는 알약 모양 */
+.theme-toggle {
+  width: auto;
+  gap: var(--space-1);
+  padding: 0 var(--space-3);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.theme-toggle:hover {
+  transform: translateY(-1px);
+}
+
 .nav__toggle {
   flex-direction: column;
   gap: 4px;
@@ -322,13 +351,108 @@ code {
    6. Hero
    ========================================================= */
 .hero {
+  position: relative;
+  overflow: hidden;
   display: flex;
   align-items: center;
   min-height: 90vh;
   padding-top: var(--header-height);
+  background: linear-gradient(180deg, var(--sky-top), var(--sky-bottom));
+  transition: background var(--transition);
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 1; /* 해·구름·비보다 글자가 위에 오도록 */
+}
+
+/* ----- 맑은 날: 해(::before)와 흘러가는 흰 구름(::after) ----- */
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.hero::before {
+  top: 12%;
+  right: 8%;
+  width: clamp(110px, 22vw, 200px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffe27a 0 45%, rgba(255, 210, 80, 0.35) 46% 60%, transparent 70%);
+  animation: sun-glow 4s ease-in-out infinite alternate;
+}
+
+.hero::after {
+  top: 22%;
+  left: -40%;
+  width: 180%;
+  height: 120px;
   background:
-    radial-gradient(circle at 80% 20%, rgba(95, 176, 230, 0.25), transparent 50%),
-    linear-gradient(180deg, var(--color-surface-alt), var(--color-bg));
+    radial-gradient(60px 30px at 20% 50%, var(--cloud) 98%, transparent),
+    radial-gradient(40px 24px at 24% 35%, var(--cloud) 98%, transparent),
+    radial-gradient(70px 32px at 62% 60%, var(--cloud) 98%, transparent),
+    radial-gradient(46px 26px at 66% 42%, var(--cloud) 98%, transparent);
+  opacity: 0.8;
+  animation: cloud-drift 60s linear infinite;
+}
+
+/* ----- 흐린 날: 해 대신 빗줄기, 구름은 두껍고 어둡게 ----- */
+/* 가늘고 긴 타원(빗방울)을 바둑판처럼 깔고, 칸 높이만큼 아래로 밀어 이음새 없이 반복한다 */
+[data-theme="dark"] .hero::before {
+  inset: -20%;
+  width: auto;
+  aspect-ratio: auto;
+  border-radius: 0;
+  background:
+    radial-gradient(1.2px 14px at 30% 20%, rgba(200, 225, 245, 0.55) 90%, transparent),
+    radial-gradient(1.2px 10px at 70% 60%, rgba(200, 225, 245, 0.4) 90%, transparent),
+    radial-gradient(1px 8px at 50% 85%, rgba(200, 225, 245, 0.35) 90%, transparent);
+  background-size: 46px 110px, 71px 150px, 33px 90px;
+  transform: rotate(12deg);
+  animation: rain 0.6s linear infinite;
+  filter: none;
+}
+
+[data-theme="dark"] .hero::after {
+  top: 0;
+  height: 160px;
+  background:
+    radial-gradient(120px 60px at 15% 30%, var(--cloud) 98%, transparent),
+    radial-gradient(150px 70px at 38% 20%, var(--cloud) 98%, transparent),
+    radial-gradient(130px 60px at 62% 30%, var(--cloud) 98%, transparent),
+    radial-gradient(160px 70px at 85% 18%, var(--cloud) 98%, transparent);
+  opacity: 1;
+  animation-duration: 120s;
+}
+
+@keyframes sun-glow {
+  from { transform: scale(1); filter: brightness(1); }
+  to { transform: scale(1.06); filter: brightness(1.1); }
+}
+
+@keyframes cloud-drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(25%); }
+}
+
+@keyframes rain {
+  from { background-position: 0 0, 0 0, 0 0; }
+  to { background-position: 0 110px, 0 150px, 0 90px; }
+}
+
+/* 지금 날씨 한 줄 (theme.js가 테마에 따라 글을 바꾼다) */
+.hero__weather {
+  display: inline-block;
+  margin: 0 0 var(--space-3);
+  padding: var(--space-1) var(--space-3);
+  border-radius: 999px;
+  background: var(--weather-chip-bg);
+  color: var(--weather-chip-text);
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition: background-color var(--transition), color var(--transition);
 }
 
 .hero__eyebrow {

@@ -18,7 +18,8 @@
       <a class="nav__logo" href="#hero">☔ RainRide</a>
 
       <div class="nav__actions">
-        <button class="theme-toggle" type="button" aria-pressed="false" aria-label="다크 모드 전환">🌙</button>
+        <!-- 날씨 테마: 맑은 날(라이트) ↔ 흐린 날(다크). 글자와 아이콘은 theme.js가 바꾼다 -->
+        <button class="theme-toggle" type="button" aria-pressed="false" aria-label="흐린 날 테마로 전환">☀️ 맑음</button>
         <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="메뉴 열기">
           <span class="nav__bar"></span>
           <span class="nav__bar"></span>
@@ -40,6 +41,7 @@
     <!-- Hero -->
     <section class="hero" id="hero">
       <div class="container hero__inner">
+        <p class="hero__weather" id="weather-note">☀️ 맑음 · 자전거 타기 좋은 날이에요</p>
         <p class="hero__eyebrow">비 오는 날에도 페달을 밟는 사람</p>
         <h1 class="hero__title">안녕하세요,<br>민광준입니다.</h1>
         <p class="hero__lead">
