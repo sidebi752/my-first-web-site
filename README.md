@@ -3,7 +3,7 @@
 자기소개 포트폴리오에 **"대전 하천 자전거 지도"** 기획안을 대표 프로젝트로 담은 웹사이트입니다.
 라이브러리 없이 HTML, CSS, JavaScript만으로 만들었습니다.
 
-- 배포 URL: `TODO: GitHub Pages 주소`
+- 배포 URL: https://sidebi752.github.io/my-first-web-site/
 - 저장소: https://github.com/sidebi752/my-first-web-site
 
 ## 주제와 고른 이유
@@ -153,6 +153,7 @@ HTML에 `onclick="..."`을 쓰지 않고, 모든 이벤트를 JS 파일에서 `a
 │   └── profile.svg     프로필 일러스트
 └── practice/
     └── web1.html       처음 HTML을 배우며 만든 연습 파일
+    └── 작업기록.md     Claude code와 대화하며 기획하고 작업한 내용 요약
 ```
 
 ## 사용 기술
@@ -165,7 +166,7 @@ HTML5, CSS3 (Flexbox, Grid, CSS 변수, 미디어 쿼리), JavaScript (ES6+, fet
 - [x] `js/theme.js`: 다크 모드 (저장된 값이 없으면 시스템 설정을 따름)
 - [x] `js/form.js`: 폼 검증 (제출 시 검사, 에러가 난 칸은 입력하는 동안 다시 검사)
 - [x] `js/projects.js`: GitHub API와 네 가지 상태 (403·404·오프라인 메시지 구분, 포크 저장소 제외)
-- [ ] GitHub Pages 배포 후 위에 URL 적기
+- [x] GitHub Pages 배포 후 위에 URL 적기
 - [ ] 스크린샷 (데스크톱, 모바일, 다크 모드)을 `docs/screenshots/`에 넣고 아래에 연결
 
 ## 스크린샷
