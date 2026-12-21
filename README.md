@@ -151,8 +151,10 @@ HTML에 `onclick="..."`을 쓰지 않고, 모든 이벤트를 JS 파일에서 `a
 │   └── projects.js     GitHub API 연동
 ├── images/
 │   └── profile.svg     프로필 일러스트
+├── docs/
+│   └── screenshots/    README용 실행 화면 캡처
 └── practice/
-    └── web1.html       처음 HTML을 배우며 만든 연습 파일
+    ├── web1.html       처음 HTML을 배우며 만든 연습 파일
     └── 작업기록.md     Claude code와 대화하며 기획하고 작업한 내용 요약
 ```
 
@@ -167,11 +169,29 @@ HTML5, CSS3 (Flexbox, Grid, CSS 변수, 미디어 쿼리), JavaScript (ES6+, fet
 - [x] `js/form.js`: 폼 검증 (제출 시 검사, 에러가 난 칸은 입력하는 동안 다시 검사)
 - [x] `js/projects.js`: GitHub API와 네 가지 상태 (403·404·오프라인 메시지 구분, 포크 저장소 제외)
 - [x] GitHub Pages 배포 후 위에 URL 적기
-- [ ] 스크린샷 (데스크톱, 모바일, 다크 모드)을 `docs/screenshots/`에 넣고 아래에 연결
+- [x] 스크린샷 (데스크톱, 모바일, 다크 모드)을 `docs/screenshots/`에 넣고 아래에 연결
 
 ## 스크린샷
 
-`TODO`
+### 데스크톱 · 맑은 날 (라이트)
+
+![맑은 날 테마의 첫 화면. 하늘색 배경에 해와 구름이 있다](docs/screenshots/rainride_main.png)
+
+### 데스크톱 · 흐린 날 (다크)
+
+![흐린 날 테마의 첫 화면. 어두운 회청색 배경에 먹구름과 빗줄기가 있다](docs/screenshots/rainride_dark.png)
+
+### 흐린 날 · About과 Skills
+
+![흐린 날 테마의 About 섹션과 Skills 카드](docs/screenshots/rainride_about-skills.png)
+
+### 모바일 · 햄버거 메뉴 열림
+
+![모바일 화면에서 햄버거 메뉴를 연 모습](docs/screenshots/rainride_hamburger.png)
+
+### 모바일 · Contact 폼과 Footer
+
+![모바일 화면의 문의 폼과 푸터](docs/screenshots/rainride_contact-footer.png)
 
 ## 다음 단계
 
