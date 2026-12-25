@@ -805,7 +805,8 @@ code {
    12. Footer · 맨 위로 버튼
    ========================================================= */
 .site-footer {
-  padding: var(--space-4) 0;
+  /* 아래 여백 = 맨 위로 버튼 높이(44px) + 버튼 위아래 간격. 버튼이 GitHub 링크를 가리지 않게 한다 */
+  padding: var(--space-4) 0 calc(44px + var(--space-3) * 2);
   border-top: 1px solid var(--color-border);
   color: var(--color-muted);
 }
